@@ -311,3 +311,66 @@ pre.code code { background: none; padding: 0; font-size: inherit; }
 .comp-video { margin: 0; background: #000; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border); }
 .comp-video video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
 @media (max-width: 700px) { .comp-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Final robot: cartoon annotations ---------- */
+.annotated { position: relative; margin-top: 24px; }
+.annotated > img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+.bubble-tails { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.bubble-tails polygon { fill: #fff; stroke: #111; stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hotspot {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #ffd23f; color: #111; border: 3px solid #111;
+  font: 400 1.2rem/1 "Bangers", var(--font); letter-spacing: .02em;
+  box-shadow: 3px 3px 0 #111;
+  animation: hotspot-pop 1.8s ease-in-out infinite;
+}
+@keyframes hotspot-pop { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .hotspot { animation: none; } }
+.bubble {
+  background: #fff; color: #111;
+  border: 3px solid #111; border-radius: 22px;
+  box-shadow: 5px 5px 0 #111;
+  padding: 12px 16px;
+  font: 700 .92rem/1.4 "Comic Neue", "Comic Sans MS", var(--font);
+}
+.bubble strong { display: flex; align-items: center; gap: 8px; font: 400 1.45rem/1.1 "Bangers", var(--font); letter-spacing: .04em; color: #d6336c; }
+.bubble p { margin: 6px 0 0; }
+.bubble ul { margin: 6px 0 0; padding-left: 18px; }
+.bubble li { margin: 2px 0; }
+.bubble .num {
+  display: inline-grid; place-items: center; flex: none;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: #ffd23f; color: #111; border: 2px solid #111; font-size: 1rem;
+}
+/* Desktop: bubbles float over empty floor in the photo; SVG tails point at each part */
+@media (min-width: 900px) {
+  .bubble { position: absolute; z-index: 1; }
+  .bubble-1 { left: 2%; bottom: 73%; width: 38%; }
+  .bubble-2 { left: 73%; right: 1%; top: 66%; font-size: .84rem; padding: 10px 12px; }
+  .bubble-2 strong { font-size: 1.25rem; }
+}
+/* Phone / tablet: tails hidden, bubbles stack under the photo, numbers match the hotspots */
+@media (max-width: 899px) {
+  .bubble-tails { display: none; }
+  .hotspot { width: 28px; height: 28px; font-size: 1rem; }
+  .bubble { margin-top: 18px; }
+}
+
+/* ---------- Competition results + team photo ---------- */
+.comp-top { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 24px; }
+.comp-top .sub-title { margin-top: 0; }
+.team-photo { margin: 0; }
+.team-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); background: #000; }
+.team-photo figcaption { text-align: center; font-weight: 700; margin-top: 10px; }
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.result-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+.result-label { display: block; font-family: var(--mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); font-weight: 600; }
+.result-card strong { display: block; font-size: 1.6rem; font-weight: 800; margin: 6px 0 4px; }
+.result-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+.result-card.pass strong { color: var(--d); }
+@media (max-width: 700px) {
+  .comp-top { grid-template-columns: 1fr; }
+  .team-photo { max-width: 260px; margin: 0 auto; }
+}

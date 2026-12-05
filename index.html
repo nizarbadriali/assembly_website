@@ -7,7 +7,7 @@
   <meta name="description" content="ECE 5 Lab 4 final project: a PID-controlled line following robot built on an ESP32.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,6 +26,7 @@
     <ul class="nav-links">
       <li><a href="#team">Team</a></li>
       <li><a href="#build">Build</a></li>
+      <li><a href="#robot">Final Robot</a></li>
       <li><a href="#competition">Competition</a></li>
     </ul>
     <a class="powered" href="https://claude.com/claude-code" target="_blank" rel="noopener">Powered by Claude Code</a>
@@ -147,10 +148,69 @@
     </div>
   </section>
 
-  <!-- ============ COMPETITION DAY ============ -->
-  <section id="competition" class="section">
+  <!-- ============ FINAL ROBOT ============ -->
+  <section id="robot" class="section">
     <div class="container">
-      <h2 class="section-title"><span>03</span> Competition Day</h2>
+      <h2 class="section-title"><span>03</span> The Final Robot</h2>
+      <p class="lead">Our finished robot on competition day.</p>
+      <div class="annotated">
+        <img src="images/robot-final.jpg" alt="Finished line-tracking robot, with the taped light shield at the front and the potentiometer breadboard at the back" width="1800" height="1350">
+        <svg class="bubble-tails" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="12,27 20,27 18,53" />
+          <polygon points="80,66 87,66 70,44" />
+        </svg>
+        <span class="hotspot" style="left:18%;top:53%">1</span>
+        <span class="hotspot" style="left:70%;top:44%">2</span>
+        <div class="bubble bubble-1">
+          <strong><b class="num">1</b> Light Shield</strong>
+          <p>The front is boxed in with tape so outside light can't get in. LEDs inside light up the track, so the
+            7 photoresistors only see the difference between the black line and the white floor.</p>
+        </div>
+        <div class="bubble bubble-2">
+          <strong><b class="num">2</b> PID + Speed Knobs</strong>
+          <p>Four potentiometers set <b>Speed</b>, <b>P</b>, <b>I</b> and <b>D</b>. We kept P higher than I and D,
+            and ran the speed high.</p>
+          <ul>
+            <li><b>Drag race:</b> speed turned up</li>
+            <li><b>Lap counter:</b> speed turned down</li>
+            <li><b>Frequency track:</b> speed in the middle</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPETITION DAY ============ -->
+  <section id="competition" class="section alt">
+    <div class="container">
+      <h2 class="section-title"><span>04</span> Competition Day</h2>
+      <div class="comp-top">
+        <figure class="team-photo">
+          <img src="images/team.jpg" alt="Team KANT on a group video call" width="644" height="1400">
+          <figcaption>Team KANT</figcaption>
+        </figure>
+        <div>
+          <h3 class="sub-title">Results</h3>
+          <div class="results">
+            <div class="result-card">
+              <span class="result-label">Drag Race</span>
+              <strong>Last place</strong>
+              <p>Speed turned all the way up.</p>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Lap Counter</span>
+              <strong>3 laps</strong>
+              <p>Speed lowered to stay on the line through the turns.</p>
+            </div>
+            <div class="result-card pass">
+              <span class="result-label">Frequency Track</span>
+              <strong>Passed ✓</strong>
+              <p>Speed set in the middle.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3 class="sub-title">Videos</h3>
       <p class="lead">Clips of our robot running the track on competition day.</p>
       <div class="comp-grid">
         <figure class="comp-video"><video controls playsinline preload="metadata"><source src="vids/IMG_5807.mov#t=0.1" type="video/mp4"></video></figure>
